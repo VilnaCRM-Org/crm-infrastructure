@@ -9,7 +9,6 @@ from pathlib import Path
 
 import yaml
 
-
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 CRM_BUILDSPECS = REPOSITORY_ROOT / "aws" / "buildspecs" / "crm"
 BATCH_TARGETS = {

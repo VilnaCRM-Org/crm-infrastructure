@@ -10,7 +10,6 @@ import unittest
 
 import jmespath
 
-
 ROOT = Path(__file__).resolve().parents[3]
 
 

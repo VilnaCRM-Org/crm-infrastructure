@@ -14,7 +14,6 @@ import tempfile
 import textwrap
 import unittest
 
-
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPT = ROOT / "aws/scripts/sh/rotate_github_token.sh"
 SYNTHETIC_TOKEN = "synthetic-token-must-not-appear-in-output"

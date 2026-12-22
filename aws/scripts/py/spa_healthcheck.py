@@ -12,7 +12,6 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
-
 ROUTES = ("/", "/sign-in", "/sign-in/", "/sign-up")
 MISSING_ASSET_PATH = "/__crm_deployment_missing__.js"
 USER_AGENT = "vilnacrm-spa-healthcheck/1.0"

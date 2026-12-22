@@ -3,7 +3,6 @@
 from pathlib import Path
 import unittest
 
-
 MODULE = Path(__file__).resolve().parents[3] / "terraform/app/modules/aws/cloudfront"
 
 

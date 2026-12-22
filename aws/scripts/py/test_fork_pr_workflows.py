@@ -37,28 +37,19 @@ class ForkWorkflowPermissionsTests(unittest.TestCase):
                 self.assertEqual(set(data["on"]), {"pull_request"})
                 self.assertEqual(data["permissions"], {"contents": "read"})
 
-    def test_fork_lint_disables_tokens_writes_fixes_and_status_reports(self):
-        job = workflow("super-linter.yml")["jobs"]["lint"]
-        self.assertNotIn("permissions", job)
-        token, checkout, lint, commit = job["steps"]
-        self.assertEqual(token["if"], TRUSTED_INTERNAL)
-        self.assertIn("secrets.VILNACRM_APP_PRIVATE_KEY", str(token))
-        self.assertEqual(
-            checkout["with"]["persist-credentials"], "${{ " + TRUSTED_INTERNAL + " }}"
-        )
-        for value in (
-            checkout["with"]["token"],
-            lint["env"]["GITHUB_TOKEN"],
-        ):
-            self.assertEqual(
-                value, "${{ steps.generate_token.outputs.token || github.token }}"
-            )
-        flags = [key for key in lint["env"] if key.startswith("FIX_")]
-        self.assertEqual(len(flags), 5)
-        for flag in flags + ["MULTI_STATUS"]:
-            self.assertEqual(lint["env"][flag], "${{ " + TRUSTED_INTERNAL + " }}")
-        self.assertTrue(commit["if"].startswith(TRUSTED_INTERNAL + " &&"))
-        self.assertEqual(commit["uses"], "stefanzweifel/git-auto-commit-action@v5")
+    def test_lint_is_read_only_and_holds_no_app_key(self):
+        data = workflow("super-linter.yml")
+        job = data["jobs"]["lint"]
+        self.assertNotIn("environment", job)
+        self.assertEqual(job["permissions"], {"contents": "read", "statuses": "write"})
+        self.assertNotIn("VILNACRM_APP", str(data))
+        self.assertNotIn("continue-on-error", str(data))
+        checkout, lint = job["steps"]
+        self.assertEqual(checkout["with"]["token"], "${{ github.token }}")
+        self.assertEqual(checkout["with"]["persist-credentials"], "false")
+        self.assertEqual(lint["env"]["GITHUB_TOKEN"], "${{ github.token }}")
+        self.assertFalse([key for key in lint["env"] if key.startswith("FIX_")])
+        self.assertEqual(lint["env"]["MULTI_STATUS"], "${{ " + TRUSTED_INTERNAL + " }}")
 
     def test_infracost_secrets_and_comment_writes_are_internal_only(self):
         data = workflow("infracost.yml")

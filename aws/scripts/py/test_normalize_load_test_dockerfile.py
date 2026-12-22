@@ -6,7 +6,6 @@ import subprocess
 import tempfile
 import unittest
 
-
 SCRIPT = (
     Path(__file__).resolve().parents[1] / "sh" / "normalize_load_test_dockerfile.sh"
 )

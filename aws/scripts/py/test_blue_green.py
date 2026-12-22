@@ -14,7 +14,6 @@ import deploy_content
 import distribution_deploy
 import origin_change
 
-
 BUCKET = "app.vilnacrm.example"
 
 

@@ -10,7 +10,6 @@ from unittest.mock import patch
 
 import spa_healthcheck as healthcheck
 
-
 SHELL = (
     b"<!doctype html><html><head><title>VilnaCRM</title>"
     b'<script id="app-runtime-config" type="application/json">'

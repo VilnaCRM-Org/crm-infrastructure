@@ -5,7 +5,6 @@ import re
 import subprocess
 import unittest
 
-
 ROOT = Path(__file__).resolve().parents[3]
 OWNED_STACKS = {"ci-cd-infrastructure-crm", "crm-iam"}
 SHARED_STACK = re.compile(r"\b(?:ci-cd-iam|iam-groups)\b")
